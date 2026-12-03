@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101411">
+<title>ALIEN PLAN</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0b0e0c;--panel:#141a16;--panel2:#1a211c;--line:#29352d;--txt:#edf5ee;--muted:#93a197;--green:#a6ff4d;--green2:#6cc52d;--red:#ff6b6b;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#1d2b1d 0,transparent 36%),var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Tahoma,sans-serif;padding:env(safe-area-inset-top) 14px calc(88px + env(safe-area-inset-bottom));}
+header{padding:18px 4px 14px;display:flex;align-items:center;justify-content:space-between} .brand{font-size:20px;font-weight:900;letter-spacing:1.6px}.brand span{color:var(--green)}.tag{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px}.avatar{border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;color:var(--green);font-weight:bold}
+h1{font-size:24px;margin:10px 0 4px}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px}.green{color:var(--green)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{margin:18px 0}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:0 8px 26px #0003}.stat strong{font-size:22px;display:block;margin:7px 0 2px}.stat small{color:var(--muted)}.section{display:none}.section.active{display:block}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.btn{border:0;border-radius:12px;background:var(--green);color:#10150e;font-weight:800;padding:11px 14px;font-size:13px}.btn.secondary{background:#263229;color:var(--green);border:1px solid #3b4b3e}.btn.danger{background:#3a2020;color:#ff9b9b}.btn.small{padding:7px 10px;font-size:11px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#101511f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}.tab{background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:52px}.tab b{font-size:18px;font-weight:400}.tab.active{color:var(--green)}input,select,textarea{width:100%;background:#0d120f;border:1px solid var(--line);color:var(--txt);padding:12px;border-radius:11px;font:inherit;font-size:13px;outline:none}label{font-size:11px;color:var(--muted);display:block;margin:10px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{font-size:13px}.item .meta{font-size:11px;color:var(--muted);margin-top:5px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.empty{text-align:center;padding:25px;color:var(--muted);font-size:12px}.pill{font-size:10px;border:1px solid #43513f;color:var(--green);border-radius:30px;padding:4px 8px}.hero{background:linear-gradient(120deg,#1d2b1d,#121813);border:1px solid #344432;border-radius:22px;padding:18px;margin:6px 0 14px}.hero p{margin:6px 0 0;color:#b8c5ba;font-size:12px}.date{font-size:12px;color:var(--green)}.inline{display:flex;gap:8px}.inline>*{flex:1}.notice{font-size:11px;color:var(--muted);line-height:1.8}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><div><div class="brand">ALIEN <span>PLAN</span></div><div class="tag">YOUR LIFE. YOUR RULES.</div></div><div class="avatar">A</div></header>
+<main>
+<section id="home" class="section active">
+ <div class="hero"><div class="date" id="today"></div><h1>سلام رفیق</h1><p>امروز رو با برنامه جلو ببر؛ بقیه‌ش با توئه.</p></div>
+ <div class="grid stats">
+  <div class="card stat"><small>نوبت‌های امروز</small><strong id="statAppt">۰</strong><small>مراجعه‌کننده</small></div>
+  <div class="card stat"><small>کارهای امروز</small><strong id="statTask">۰</strong><small>وظیفه باقی‌مانده</small></div>
+  <div class="card stat"><small>درآمد ثبت‌شده</small><strong id="statIncome">۰</strong><small>تومان</small></div>
+  <div class="card stat"><small>محتوای امروز</small><strong id="statSocial">۰</strong><small>پست و استوری</small></div>
+ </div>
+ <div class="card"><div class="row"><h2>برنامه امروز</h2><span class="pill">روزانه</span></div><div id="todayList"></div></div>
+ <div class="card"><div class="row"><h2>یادآوری‌های نزدیک</h2><button class="btn secondary small" onclick="show('social')">برنامه محتوا</button></div><div id="upcoming"></div></div>
+</section>
+<section id="tasks" class="section">
+ <div class="row"><div><h1>برنامه‌ریزی</h1><div class="muted">کارهای شخصی و استودیو</div></div><button class="btn" onclick="openForm('task')">+ کار جدید</button></div>
+ <div class="card"><div id="taskList"></div></div>
+</section>
+<section id="calendar" class="section">
+ <h1>تقویم و نوبت‌ها</h1><div class="muted" id="jalaliDate"></div>
+ <div class="card"><div class="row"><h2>نوبت‌های مشتری</h2><button class="btn" onclick="openForm('appt')">+ نوبت</button></div><div id="apptList"></div></div>
+</section>
+<section id="social" class="section">
+ <div class="row"><div><h1>تقویم محتوا</h1><div class="muted">زمان‌بندی پست و استوری اینستاگرام</div></div><button class="btn" onclick="openForm('social')">+ محتوا</button></div>
+ <div class="card"><p class="notice">برای هر پست یا استوری ساعت انتشار تعیین کن. یادآوری داخل برنامه و اعلان مرورگر در صورت پشتیبانی فعال می‌شود.</p><div id="socialList"></div></div>
+</section>
+<section id="studio" class="section">
+ <div class="row"><div><h1>استودیو</h1><div class="muted">مشتری‌ها و سفارش‌ها</div></div><button class="btn" onclick="openForm('customer')">+ مشتری</button></div>
+ <div class="card"><div id="customerList"></div></div>
+</section>
+<section id="finance" class="section">
+ <div class="row"><div><h1>امور مالی</h1><div class="muted">درآمد و هزینه به تومان</div></div><button class="btn" onclick="openForm('finance')">+ ثبت تراکنش</button></div>
+ <div class="grid"><div class="card stat"><small>درآمد</small><strong id="incomeTotal">۰</strong></div><div class="card stat"><small>هزینه</small><strong id="expenseTotal">۰</strong></div></div>
+ <div class="card"><h2>تراکنش‌ها</h2><div id="financeList"></div></div>
+</section>
+<section id="habits" class="section">
+ <div class="row"><div><h1>عادت‌ها و اهداف</h1><div class="muted">قدم‌های کوچک، استمرار بزرگ</div></div><button class="btn" onclick="openForm('habit')">+ عادت</button></div>
+ <div class="card"><div id="habitList"></div></div>
+</section>
+<section id="notes" class="section">
+ <div class="row"><div><h1>یادداشت‌ها</h1><div class="muted">ایده‌ها و نکته‌ها</div></div><button class="btn" onclick="openForm('note')">+ یادداشت</button></div>
+ <div class="card"><div id="noteList"></div></div>
+</section>
+<section id="inventory" class="section">
+ <div class="row"><div><h1>موجودی و خرید</h1><div class="muted">وسایل و مواد مصرفی</div></div><button class="btn" onclick="openForm('stock')">+ قلم جدید</button></div>
+ <div class="card"><div id="stockList"></div></div>
+</section>
+<section id="reports" class="section">
+ <h1>گزارش‌ها و پشتیبان</h1>
+ <div class="card"><h2>گزارش مالی</h2><div id="report"></div></div>
+ <div class="card"><h2>پشتیبان‌گیری</h2><p class="notice">فایل پشتیبان شامل اطلاعات ثبت‌شده در این گوشی است. آن را در جای امن نگه دار.</p><div class="inline"><button class="btn" onclick="backup()">خروجی پشتیبان</button><button class="btn secondary" onclick="document.getElementById('restoreFile').click()">بازیابی</button></div><input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restore(event)"></div>
+ <div class="card"><h2>یادآوری‌ها</h2><button class="btn secondary" onclick="enableNotifications()">فعال‌سازی اعلان‌های مرورگر</button><p class="notice" id="notifStatus">برای اعلان قابل‌اعتماد آیفون، وب‌اپ باید روی HTTPS میزبانی و به صفحه اصلی اضافه شود.</p></div>
+</section>
+</main>
+<nav class="tabs">
+<button class="tab active" data-tab="home" onclick="show('home')"><b>⌂</b>خانه</button>
+<button class="tab" data-tab="tasks" onclick="show('tasks')"><b>☷</b>کارها</button>
+<button class="tab" data-tab="calendar" onclick="show('calendar')"><b>▦</b>تقویم</button>
+<button class="tab" data-tab="social" onclick="show('social')"><b>◉</b>اینستاگرام</button>
+<button class="tab" data-tab="studio" onclick="show('studio')"><b>✧</b>استودیو</button>
+<button class="tab" data-tab="more" onclick="showMore()"><b>•••</b>بیشتر</button>
+</nav>
+<div id="moreMenu" class="card hidden" style="position:fixed;bottom:80px;left:12px;right:12px;z-index:8">
+ <div class="grid">
+ <button class="btn secondary" onclick="show('finance');hideMore()">امور مالی</button><button class="btn secondary" onclick="show('habits');hideMore()">عادت‌ها</button>
+ <button class="btn secondary" onclick="show('notes');hideMore()">یادداشت‌ها</button><button class="btn secondary" onclick="show('inventory');hideMore()">موجودی</button>
+ <button class="btn secondary" onclick="show('reports');hideMore()">گزارش و پشتیبان</button>
+ </div>
+</div>
+<div id="modal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end">
+ <div class="card" style="width:100%;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;margin:0;padding:20px">
+ <div class="row"><h2 id="formTitle">ثبت اطلاعات</h2><button class="btn secondary small" onclick="closeForm()">بستن</button></div>
+ <form id="dataForm" onsubmit="saveForm(event)"><div id="formFields"></div><button class="btn" style="width:100%;margin-top:16px" type="submit">ذخیره</button></form>
+ </div>
+</div>
+<script>
+const KEY='alien_plan_local_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"tasks":[],"appointments":[],"social":[],"customers":[],"finance":[],"habits":[],"notes":[],"stock":[]}');
+let formType='', editId=null;
+const $=id=>document.getElementById(id);
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const todayISO=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const jalali=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(d);
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));hideMore();render()}
+function showMore(){$('moreMenu').classList.toggle('hidden')}function hideMore(){$('moreMenu').classList.add('hidden')}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const schemas={
+task:{title:'کار جدید',fields:[['title','عنوان','text',1],['date','تاریخ','date',1],['time','ساعت','time'],['category','دسته‌بندی','select',['شخصی','استودیو','خانه']],['priority','اولویت','select',['معمولی','مهم','فوری']],['details','توضیحات','textarea']]},
+appt:{title:'نوبت جدید',fields:[['customer','نام مشتری','text',1],['phone','شماره تماس','tel'],['service','خدمت','select',['تاتو','پیرسینگ','میکرودرمال']],['date','تاریخ','date',1],['time','ساعت','time',1],['deposit','بیعانه (تومان)','number'],['remaining','مانده (تومان)','number'],['details','توضیحات','textarea']]},
+social:{title:'زمان‌بندی محتوا',fields:[['kind','نوع محتوا','select',['استوری','پست','ریل']],['title','موضوع محتوا','text',1],['date','تاریخ انتشار','date',1],['time','ساعت انتشار','time',1],['details','یادداشت','textarea']]},
+customer:{title:'مشتری جدید',fields:[['name','نام مشتری','text',1],['phone','شماره تماس','tel'],['details','یادداشت / سابقه','textarea']]},
+finance:{title:'ثبت تراکنش',fields:[['kind','نوع','select',['درآمد','هزینه']],['title','عنوان','text',1],['amount','مبلغ (تومان)','number',1],['date','تاریخ','date',1],['details','توضیحات','textarea']]},
+habit:{title:'عادت جدید',fields:[['title','نام عادت','text',1],['details','هدف یا توضیح','textarea']]},
+note:{title:'یادداشت جدید',fields:[['title','عنوان','text',1],['details','متن یادداشت','textarea']]},
+stock:{title:'قلم موجودی',fields:[['title','نام وسیله / ماده','text',1],['qty','تعداد','number',1],['unit','واحد','text'],['details','یادداشت','textarea']]}
+};
+function openForm(type,id=null){formType=type;editId=id;let schema=schemas[type], item=id?db[type==='appt'?'appointments':type==='task'?'tasks':type==='social'?'social':type==='customer'?'customers':type==='finance'?'finance':type==='habit'?'habits':type==='note'?'notes':'stock'].find(x=>x.id===id):{};
+$('formTitle').textContent=id?'ویرایش اطلاعات':schema.title;
+$('formFields').innerHTML=schema.fields.map(([name,label,type,extra])=>{let val=item?.[name]??(type==='date'?todayISO():'');let input=type==='textarea'?`<textarea name="${name}" rows="3">${safe(val)}</textarea>`:type==='select'?`<select name="${name}">${extra.map(o=>`<option ${val===o?'selected':''}>${o}</option>`).join('')}</select>`:`<input name="${name}" type="${type}" value="${safe(val)}" ${extra===1?'required':''}>`;return `<label>${label}</label>${input}`}).join('');
+$('modal').classList.remove('hidden')}
+function closeForm(){$('modal').classList.add('hidden')}
+function saveForm(e){e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());let key=formType==='appt'?'appointments':formType==='task'?'tasks':formType==='customer'?'customers':formType==='finance'?'finance':formType==='habit'?'habits':formType==='note'?'notes':formType==='stock'?'stock':'social';if(['amount','deposit','remaining','qty'].some(k=>k in data))Object.keys(data).forEach(k=>{if(['amount','deposit','remaining','qty'].includes(k))data[k]=Number(data[k]||0)});if(editId){let i=db[key].findIndex(x=>x.id===editId);db[key][i]={...db[key][i],...data}}else db[key].push({id:Date.now().toString(),created:Date.now(),done:false,...data});closeForm();persist()}
+function remove(key,id){if(confirm('این مورد حذف شود؟')){db[key]=db[key].filter(x=>x.id!==id);persist()}}
+function done(key,id){let x=db[key].find(x=>x.id===id);x.done=!x.done;persist()}
+function list(items,key,renderer){return items.length?items.sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||'')).map(renderer).join(''):'<div class="empty">هنوز موردی ثبت نشده</div>'}
+function itemHTML(x,key,title,meta,doneable=false){return `<div class="item"><div class="row"><strong>${safe(title)}</strong>${x.date?`<span class="pill">${safe(x.date)} ${safe(x.time||'')}</span>`:''}</div><div class="meta">${safe(meta||'')}</div><div class="actions">${doneable?`<button class="btn secondary small" onclick="done('${key}','${x.id}')">${x.done?'برگرداندن':'انجام شد'}</button>`:''}<button class="btn secondary small" onclick="openForm('${key==='appointments'?'appt':key==='tasks'?'task':key==='social'?'social':key==='customers'?'customer':key==='finance'?'finance':key==='habits'?'habit':key==='notes'?'note':'stock'}','${x.id}')">ویرایش</button><button class="btn danger small" onclick="remove('${key}','${x.id}')">حذف</button></div></div>`}
+function render(){
+let today=todayISO();$('today').textContent=jalali(new Date());$('jalaliDate').textContent=jalali(new Date());
+let ap=db.appointments.filter(x=>x.date===today), tasks=db.tasks.filter(x=>x.date===today&&!x.done), socials=db.social.filter(x=>x.date===today&&!x.done);
+$('statAppt').textContent=fa(ap.length);$('statTask').textContent=fa(tasks.length);$('statSocial').textContent=fa(socials.length);
+let inc=db.finance.filter(x=>x.kind==='درآمد').reduce((s,x)=>s+x.amount,0), exp=db.finance.filter(x=>x.kind==='هزینه').reduce((s,x)=>s+x.amount,0);
+$('statIncome').textContent=fa(inc);$('incomeTotal').textContent=fa(inc);$('expenseTotal').textContent=fa(exp);
+$('todayList').innerHTML=list([...ap.map(x=>({...x,_k:'نوبت'})),...tasks.map(x=>({...x,_k:'کار'})),...socials.map(x=>({...x,_k:x.kind}))],'',x=>`<div class="item"><div class="row"><strong>${safe(x._k)} · ${safe(x.customer||x.title)}</strong><span class="pill">${safe(x.time||'')}</span></div></div>`);
+let upcoming=[...db.social.filter(x=>!x.done),...db.appointments].filter(x=>(x.date||'')>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,5);
+$('upcoming').innerHTML=list(upcoming,'',x=>`<div class="item"><strong>${safe(x.kind||'نوبت')} · ${safe(x.title||x.customer)}</strong><div class="meta">${safe(x.date)} ساعت ${safe(x.time||'')}</div></div>`);
+$('taskList').innerHTML=list(db.tasks,'tasks',x=>itemHTML(x,'tasks',x.title,`${x.category||''} · ${x.priority||''} ${x.details||''}`,true));
+$('apptList').innerHTML=list(db.appointments,'appointments',x=>itemHTML(x,'appointments',x.customer,`${x.service||''} · بیعانه ${fa(x.deposit)} · مانده ${fa(x.remaining)}`));
+$('socialList').innerHTML=list(db.social,'social',x=>itemHTML(x,'social',`${x.kind} · ${x.title}`,x.details,true));
+$('customerList').innerHTML=list(db.customers,'customers',x=>itemHTML(x,'customers',x.name,x.phone||x.details));
+$('financeList').innerHTML=list(db.finance,'finance',x=>itemHTML(x,'finance',`${x.kind} · ${x.title}`,`${fa(x.amount)} تومان · ${x.date}`));
+$('habitList').innerHTML=list(db.habits,'habits',x=>itemHTML(x,'habits',x.title,x.details,true));
+$('noteList').innerHTML=list(db.notes,'notes',x=>itemHTML(x,'notes',x.title,x.details));
+$('stockList').innerHTML=list(db.stock,'stock',x=>itemHTML(x,'stock',x.title,`${fa(x.qty)} ${x.unit||''} · ${x.details||''}`));
+$('report').innerHTML=`<p>مجموع درآمد: <b class="green">${fa(inc)} تومان</b></p><p>مجموع هزینه: <b>${fa(exp)} تومان</b></p><p>سود خالص ثبت‌شده: <b class="green">${fa(inc-exp)} تومان</b></p><p>تعداد مشتری‌های ثبت‌شده: ${fa(db.customers.length)}</p><p>تعداد نوبت‌ها: ${fa(db.appointments.length)}</p>`;
+}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ALIEN-PLAN-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);persist();alert('پشتیبان بازیابی شد')}catch{alert('فایل معتبر نیست')}};r.readAsText(f)}
+async function enableNotifications(){if(!('Notification'in window)){$('notifStatus').textContent='این مرورگر اعلان را پشتیبانی نمی‌کند.';return}let p=await Notification.requestPermission();$('notifStatus').textContent=p==='granted'?'اجازه اعلان داده شد. برای یادآوری پایدار، اپ باید باز باشد یا نسخه میزبانی‌شده با Push راه‌اندازی شود.':'اجازه اعلان داده نشد.'}
+function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date(),key='alien_notified_'+todayISO();let sent=JSON.parse(sessionStorage.getItem(key)||'[]');[...db.social.map(x=>({...x,label:x.kind+' اینستاگرام: '+x.title})),...db.appointments.map(x=>({...x,label:'نوبت: '+x.customer}))].forEach(x=>{if(!x.date||!x.time||x.done)return;let dt=new Date(x.date+'T'+x.time);if(Math.abs(dt-now)<60000&&!sent.includes(x.id)){new Notification('ALIEN PLAN',{body:x.label});sent.push(x.id)}});sessionStorage.setItem(key,JSON.stringify(sent))}
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();setInterval(checkReminders,30000);
+</script>
+</body></html>
