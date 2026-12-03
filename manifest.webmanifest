@@ -1,11 +1,1 @@
-{
-  "name": "ALIEN PLAN",
-  "short_name": "ALIEN PLAN",
-  "lang": "fa",
-  "dir": "rtl",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#0b0e0c",
-  "theme_color": "#101411",
-  "icons": []
-}
+{"name":"ALIEN PLAN","short_name":"ALIEN PLAN","lang":"fa","dir":"rtl","start_url":"./","display":"standalone","background_color":"#090c0a","theme_color":"#0b0e0c","icons":[]}
