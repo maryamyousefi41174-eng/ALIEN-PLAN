@@ -1,1 +1,15 @@
-{"name":"ALIEN PLAN","short_name":"ALIEN PLAN","lang":"fa","dir":"rtl","start_url":"./","display":"standalone","background_color":"#090c0a","theme_color":"#0b0e0c","icons":[]}
+{
+  "name": "ALIEN PLAN",
+  "short_name": "ALIEN PLAN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080b09",
+  "theme_color": "#090c0a",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
